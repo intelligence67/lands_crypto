@@ -1,0 +1,360 @@
+.cycle-card {
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 290px;
+  border-radius: 16px;
+  background: $background-card;
+
+  &__head {
+    position: relative;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 16px 16px 0 0;
+    box-shadow:
+      inset 0 1px $border-status,
+      inset 1px 0 $border-status,
+      inset -1px 0 $border-status;
+    color: $color-accent;
+    font-size: 13px;
+    background:
+      linear-gradient(90deg, transparent, rgba(27, 18, 14, 0.7) 26%, #1b120e 36% 66%, transparent 86%),
+      #170e09 url('../img/cycles-quest-background.webp') center / cover;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  &__reward {
+    position: relative;
+    min-height: 118px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 0 auto;
+    margin: 16px 0;
+    padding: 8px 35% 8px 12px;
+    border: 1px solid #58301a;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #352016, #17121a);
+  }
+
+  &__reward:has(.cycle-card__art[hidden]) {
+    padding-right: 12px;
+  }
+
+  &__reward strong {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__reward p {
+    margin-top: 6px;
+    color: $color-accent;
+    font-size: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__action {
+    flex: 1;
+    min-width: 0;
+    min-height: 50px;
+    padding: 8px 4px;
+    font-size: 16px;
+  }
+
+  &__info {
+    width: 50px;
+    flex: 0 0 50px;
+    border: 0;
+    border-radius: 10px;
+    background: $background-button;
+    color: $color-text;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  &__art {
+    position: absolute;
+    top: 50%;
+    width: 48%;
+    height: 125%;
+    right: -11%;
+    object-fit: contain;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__state {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 44px;
+    flex-wrap: wrap;
+  }
+
+  &__count {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    color: $color-accent;
+  }
+
+  &__count strong {
+    margin-right: 3px;
+    color: $color-text;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  &__emblem {
+    position: absolute;
+    left: 50%;
+    top: -4px;
+    width: 60px;
+    height: 60px;
+    transform: translateX(-50%);
+    clip-path: inset(0 0 12px);
+    display: block;
+
+    object-fit: contain;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 28px;
+    padding: 4px 6px;
+    border: 1px solid $border-status;
+    border-radius: 18px;
+    background: $background-status;
+    color: $color-accent;
+    font-size: 11px;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__timer-icon {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background: currentColor;
+    mask: url('../img/cycles-hourglass.svg#icon') center / contain no-repeat;
+  }
+
+  &__timer-value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: $color-border;
+  }
+
+  &__bar span {
+    display: block;
+    height: 100%;
+    background: #fc6200;
+    transition: width 0.5s ease;
+  }
+
+  &__category {
+    margin-bottom: 4px;
+    color: $color-muted;
+    font-size: 12px;
+  }
+
+  &--waiting &__count,
+  &--claimable &__count,
+  &--completed &__count {
+    color: $color-success;
+  }
+
+  &--waiting &__badge,
+  &--claimable &__badge,
+  &--completed &__badge {
+    border-color: $border-success;
+    background: $background-success;
+    color: $color-success;
+  }
+
+  &--waiting &__bar span,
+  &--claimable &__bar span,
+  &--completed &__bar span {
+    background: $color-success;
+  }
+
+  &--claimable &__reward,
+  &--completed &__reward {
+    border-color: $border-success;
+    background: linear-gradient(110deg, $background-success, #101b1d);
+  }
+
+  &--claimable &__reward p,
+  &--completed &__reward p {
+    color: $color-success;
+  }
+
+  &--claimable &__action {
+    background: #00b58f;
+    box-shadow: 0 4px 16px rgba(0, 181, 143, 0.45);
+  }
+
+  &--claimable &__action:hover {
+    background: #009d7d;
+  }
+
+  &__action.is-disabled {
+    background: $background-status;
+    color: $color-muted;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  &__badge.is-expired {
+    color: $color-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cycle-card__bar span {
+    transition: none;
+  }
+}
+
+.cycle-card__guest {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+
+.cycle-card__floating-badge {
+  position: absolute;
+  z-index: 3;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cycle-card--upcoming .cycle-card__badge {
+  color: $color-text;
+  background: #1b1206;
+  border-color: #70501c;
+}
+
+.cycle-card--missed .cycle-card__badge {
+  color: #bd9700;
+  background: #28240c;
+  border-color: #574711;
+}
+
+.cycle-card--has-state .cycle-card__head {
+  padding-right: 9px;
+}
+
+.cycle-card:not(.cycle-card--bonus) {
+  .cycle-card__reward {
+    isolation: isolate;
+    strong,
+    p {
+      position: relative;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 40% 0 0;
+      z-index: -1;
+      background: linear-gradient(transparent, rgba(10, 7, 5, 0.65));
+    }
+
+    img {
+      z-index: -2;
+    }
+  }
+
+  &.cycle-card--available .cycle-card__badge {
+    background: $color-orange;
+    color: $color-text;
+    border-color: transparent;
+  }
+}
+
+.cycles-grid--deposits {
+  padding-top: 0;
+
+  .cycle-card__head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  .cycle-card__state {
+    width: 100%;
+  }
+
+  .cycle-card__head strong {
+    font-size: 22px;
+    color: $color-text;
+  }
+}
+
+#cycles-other {
+  .cycles-grid {
+    padding-top: 16px;
+  }
+
+  .cycle-card {
+    position: relative;
+    min-height: 269px;
+    background:
+      linear-gradient(transparent 55%, $background-card) center top / 100% 92px no-repeat,
+      $background-card url('../img/cycles-other-background.webp') center top / 100% 92px no-repeat;
+  }
+
+  .cycle-card__head {
+    min-height: 32px;
+    padding: 12px 12px 0;
+    background: none;
+    box-shadow: none;
+    color: #58a5ff;
+    font-size: 12px;
+  }
+
+  .cycle-card__body {
+    padding: 0 12px 12px;
+  }
+
+  .cycle-card--available .cycle-card__badge {
+    color: #58a5ff;
+    background: $background-card;
+    border-color: #204779;
+  }
+}

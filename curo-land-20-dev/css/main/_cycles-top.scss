@@ -1,0 +1,53 @@
+.cycles-top {
+  position: fixed;
+  right: 40px;
+  border-radius: 12px;
+  background: $background-button;
+  cursor: pointer;
+  font-size: 24px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  color: $color-text;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    visibility 0.3s,
+    background 0.3s;
+}
+
+.cycles-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.cycles-top:hover {
+  background: $background-button-hover;
+}
+
+.cycles-top svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+@include breakpoint($bp-lg) {
+  .cycles-top {
+    right: 12px;
+  }
+}
+
+@supports (bottom: env(safe-area-inset-bottom)) {
+  .cycles-top {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}

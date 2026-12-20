@@ -1,0 +1,124 @@
+.cycles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cycles-grid--scroll {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: 8px;
+  padding-bottom: 0;
+  scrollbar-width: none;
+
+  scroll-snap-type: x proximity;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    scroll-snap-align: start;
+  }
+
+  .js-motion & > .cycles-reveal {
+    transform: none;
+  }
+
+  > .cycle-card {
+    flex: 0 0 min(296px, 100%);
+  }
+
+  &.cycles-grid--center {
+    justify-content: flex-start;
+  }
+
+  &.cycles-grid--center > :first-child {
+    margin-left: auto;
+  }
+
+  &.cycles-grid--center > :last-child {
+    margin-right: auto;
+  }
+}
+
+.cycles-slider {
+  position: relative;
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 12px;
+    background: $background-button;
+    color: $color-text;
+    font-size: 27px;
+    line-height: 1;
+    transform: translateY(-50%);
+    transition: background 0.25s;
+
+    &:hover {
+      background: $background-button-hover;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    &--previous {
+      left: 0;
+    }
+
+    &--next {
+      right: 0;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  .cycles-grid--deposits > .cycle-card,
+  .cycles-grid--center > .cycle-card {
+    flex-basis: calc((100% - 24px) / 4);
+  }
+}
+
+@include breakpoint($bp-xl) {
+  .cycles-section > .container {
+    padding: 0 12px;
+  }
+
+  #cycles-catalogue .cycles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  #cycles-catalogue .cycles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include breakpoint($bp-md) {
+  .cycles-slider {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+
+    .cycles-grid--scroll {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
+    &__arrow {
+      position: static;
+      transform: none;
+    }
+  }
+}

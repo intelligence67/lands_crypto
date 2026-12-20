@@ -1,0 +1,157 @@
+@use './normalize';
+@use './vars' as *;
+@use './mixins' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Zalando+Sans+Expanded:ital,wght@1,700;1,800&display=swap');
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: $background-page;
+  color: $color-text;
+  font: 16px/1.4 $font-main;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 40px;
+  margin: 0 auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: $color-orange;
+  color: $color-text;
+  box-shadow: 0 4px 16px rgba(255, 89, 0, 0.45);
+  transition: background 0.25s;
+}
+
+.btn:hover {
+  background: #d84b00;
+}
+
+.cycles-title {
+  font: italic 800 36px/1.2 $font-heading;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cycles-title span {
+  color: $color-orange;
+}
+
+@include breakpoint($bp-md) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .cycles-title {
+    font-size: 26px;
+  }
+}
+
+.cycles-section {
+  padding: 32px 0;
+
+  &__heading {
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  &__heading p {
+    margin-top: 8px;
+    color: $color-muted;
+    font-size: 14px;
+  }
+}
+
+.cycles-faq__inner,
+.cycles-responsible__inner {
+  max-width: 776px;
+  margin: auto;
+}
+
+.cycles-faq__actions a,
+.cycles-faq__actions a:visited,
+.cycles-responsible__action a,
+.cycles-responsible__action a:visited {
+  color: $color-text;
+  transition: background 0.3s ease;
+}
+
+.cycles-faq__actions a:hover,
+.cycles-responsible__action a:hover {
+  background: $background-button-hover;
+}
+
+.js-motion .cycles-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.js-motion .cycles-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@import './main/cycles-hero';
+@import './main/cycles-how';
+@import './main/cycles-slider';
+@import './main/cycles-card';
+@import './main/cycles-bonus';
+@import './main/cycles-collections';
+@import './main/cycles-faq';
+@import './main/cycles-responsible';
+@import './main/cycles-modal';
+@import './main/cycles-top';
+
+a:focus-visible,
+button:focus-visible,
+.cycles-grid--scroll:focus-visible {
+  outline: 2px solid $color-text;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-motion .cycles-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cycles-modal[open],
+  .cycles-modal.is-closing,
+  .cycles-modal::backdrop {
+    animation: none;
+  }
+}
+
+.cycles-content > [role='status'] {
+  padding: 32px 12px;
+  color: $color-muted;
+  text-align: center;
+}
+
+.cycles-hero__tags[hidden],
+.cycles-hero__content .btn[hidden] {
+  display: none;
+}

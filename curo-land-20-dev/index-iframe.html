@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <title>CuatroCiclos</title>
+</head>
+
+<body>
+  <main class="cycles">
+    <section class="cycles-hero" id="cycles-top">
+      <div class="container">
+        <div class="cycles-hero__breadcrumbs">
+          <a href="#">Inicio</a>
+          <span>›</span>
+          <span>CuatroCiclos</span>
+        </div>
+        <div class="cycles-hero__artwork">
+          <img src="./img/cycles-hero.webp" alt="" />
+        </div>
+        <div class="cycles-hero__content">
+          <nav class="cycles-hero__tags" aria-label="Secciones de desafíos"></nav>
+          <h1>
+            Tus desafíos,
+            <br />
+            <span>de 4 en 4</span>
+          </h1>
+          <p>Elegí desafíos, encendé las partes de Cuatro y descubrí recompensas.</p>
+          <a class="btn" hidden>Ver ciclos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cycles-how">
+      <div class="container">
+        <h2 class="cycles-title">
+          Cómo
+          <span>funciona</span>
+        </h2>
+        <div class="cycles-how__grid">
+          <article class="cycles-how__card">
+            <div class="cycles-how__art cycles-how__art--1">
+              <img src="./img/cycles-how-choose-artwork.webp" alt="" />
+            </div>
+            <div class="cycles-how__body">
+              <h3>Elegí un ciclo</h3>
+              <p>Conocé el objetivo, las condiciones y la recompensa.</p>
+            </div>
+          </article>
+          <article class="cycles-how__card">
+            <div class="cycles-how__art cycles-how__art--2">
+              <img src="./img/cycles-how-complete-artwork.webp" alt="" />
+            </div>
+            <div class="cycles-how__body">
+              <h3>Completá los desafíos</h3>
+              <p>Se cuentan las acciones que cumplen las condiciones.</p>
+            </div>
+          </article>
+          <article class="cycles-how__card">
+            <div class="cycles-how__art cycles-how__art--3">
+              <img src="./img/cycles-how-progress-artwork.webp" alt="" />
+            </div>
+            <div class="cycles-how__body">
+              <h3>Seguí tu progreso</h3>
+              <p>Cada ciclo tiene su propio contador.</p>
+            </div>
+          </article>
+          <article class="cycles-how__card">
+            <div class="cycles-how__art cycles-how__art--4">
+              <img src="./img/cycles-how-reward-artwork.webp" alt="" />
+            </div>
+            <div class="cycles-how__body">
+              <h3>Recibí tu recompensa</h3>
+              <p>Consultá cómo recibirla en las condiciones.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="cycles-content" aria-busy="true">
+      <p class="container" role="status">Cargando desafíos…</p>
+    </div>
+
+    <section class="cycles-section cycles-faq">
+      <div class="container">
+        <div class="cycles-faq__inner">
+          <div class="cycles-section__heading">
+            <h2 class="cycles-title">
+              Preguntas
+              <span>frecuentes</span>
+            </h2>
+            <p>Lo más importante, en pocas palabras</p>
+          </div>
+          <div class="cycles-faq__list">
+            <div class="cycles-faq__item is-active">
+              <button class="cycles-faq__question" type="button" aria-expanded="true">
+                ¿Puedo participar en varios ciclos?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer">
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    Sí. Podés participar en varios ciclos a la vez. Cada uno tiene sus propias condiciones,
+                    progreso y recompensa.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Qué acciones cuentan?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    Solo cuentan las acciones que cumplen las reglas del desafío. Consultá los montos
+                    mínimos, tipos de apuesta y plazos en sus condiciones.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Qué pasa si me salteo un día?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    En los desafíos de depósitos de 4, 8, 16 y 32 días, el progreso se reinicia. Un nuevo
+                    ciclo comienza con el primer depósito válido.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Cuándo recibo mi recompensa?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    La forma y el plazo de acreditación figuran en las condiciones del ciclo. Si se acredita
+                    automáticamente, no necesitás reclamarla.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Puedo volver a completar un ciclo?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    Depende de las reglas del desafío. Consultá sus condiciones para saber si podés
+                    repetirlo.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Dónde veo mis ciclos completados?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    Después de iniciar sesión, abrí el historial para ver los ciclos completados, sus
+                    recompensas y los ciclos vencidos.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Por qué no cambió mi progreso?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>
+                    Revisá las condiciones y los tiempos de actualización del desafío. Si tenés dudas,
+                    contactá a soporte.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="cycles-faq__item">
+              <button class="cycles-faq__question" type="button" aria-expanded="false">
+                ¿Necesito registrarme?
+                <span></span>
+              </button>
+              <div class="cycles-faq__answer" inert>
+                <div class="cycles-faq__answer-inner">
+                  <p>Podés consultar los desafíos sin una cuenta. Para participar necesitás registrarte.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cycles-faq__actions">
+            <a href="#">Reglas</a>
+            <a href="#">Soporte</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cycles-section cycles-responsible">
+      <div class="container">
+        <div class="cycles-responsible__inner">
+          <div class="cycles-section__heading">
+            <h2 class="cycles-title">
+              Jugá a tu
+              <span>ritmo</span>
+            </h2>
+            <p>Jugá a tu ritmo</p>
+          </div>
+          <div class="cycles-responsible__card">
+            <div class="cycles-responsible__visual">
+              <img src="./img/cycles-responsible-age.webp" alt="" />
+            </div>
+            <div class="cycles-responsible__details">
+              <div class="cycles-responsible__license">
+                <img
+                  class="cycles-responsible__license-logo"
+                  src="./img/cycles-license.svg"
+                  alt="Anjouan Gaming"
+                />
+              </div>
+              <div class="cycles-responsible__license">
+                <span>Licencia · septiembre 2026</span>
+                <strong>ALSI-202608088-FI2</strong>
+              </div>
+              <p>Controlá tu tiempo y gastos. No aumentes tus límites por una recompensa.</p>
+            </div>
+            <div class="cycles-responsible__action">
+              <a href="#">Juego responsable</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <a class="cycles-top" href="#cycles-top" aria-label="Volver al inicio">
+    <svg width="24" height="24" aria-hidden="true">
+      <use href="./img/chevron-up.svg#icon"></use>
+    </svg>
+  </a>
+  <dialog class="cycles-modal" aria-labelledby="cycles-modal-title">
+    <div class="cycles-modal__header">Condiciones del desafío</div>
+    <div class="cycles-modal__content">
+      <button class="cycles-modal__close" type="button" aria-label="Cerrar">×</button>
+      <h2 id="cycles-modal-title"></h2>
+      <div class="cycles-modal__row">
+        <span>Qué tenés que hacer</span>
+        <p class="cycles-modal__task"></p>
+      </div>
+      <div class="cycles-modal__row">
+        <span>Cómo se cuenta</span>
+        <p>Se tienen en cuenta las acciones que cumplen las condiciones del desafío.</p>
+      </div>
+      <div class="cycles-modal__row cycles-modal__row--reward">
+        <img class="cycles-modal__image" alt="" />
+        <span>Recompensa</span>
+        <p class="cycles-modal__reward"></p>
+        <p class="cycles-modal__description"></p>
+      </div>
+      <p class="cycles-modal__notice">Vista de prueba. Las acciones no modifican tu cuenta.</p>
+    </div>
+  </dialog>
+  <script type="module" src="./js/cycles-iframe.js"></script>
+</body>
+
+</html>
