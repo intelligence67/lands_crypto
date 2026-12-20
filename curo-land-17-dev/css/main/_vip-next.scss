@@ -313,6 +313,7 @@
   }
 
   &__amount {
+    @include vip-amount;
     display: block;
     font-family: "Zalando Sans Expanded", "Manrope", sans-serif;
     font-size: 28px;

@@ -574,7 +574,7 @@ h6 {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 300px;
+  min-height: 299px;
   padding: 16px;
   border-radius: 16px;
   background: #0C0C18;
@@ -653,9 +653,18 @@ h6 {
   font-weight: 700;
   line-height: 100%;
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .vip-progress__target {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #9caac4;
   font-size: 18px;
   line-height: 100%;
@@ -717,7 +726,7 @@ h6 {
 
 .vip-deposits {
   min-width: 0;
-  min-height: 300px;
+  min-height: 299px;
   display: flex;
   flex-direction: column;
   padding: 16px;
@@ -826,7 +835,11 @@ h6 {
 .vip-deposit__amount {
   font-size: 18px;
   line-height: 22px;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .vip-deposit__date {
   display: flex;
@@ -910,6 +923,9 @@ body.vip-status--unavallable .vip-account__title {
   .vip-account__title {
     font-size: 32px;
   }
+  .vip-account__banner {
+    --vip-banner-pot-position: 70% bottom;
+  }
   .vip-account__invite .vip-account__title {
     max-width: 360px;
   }
@@ -922,8 +938,11 @@ body.vip-status--unavallable .vip-account__title {
   body.vip-status--unavallable .vip-account {
     --vip-banner: url("../img/vip-account-unavallable-mob.webp");
   }
+  body.vip-status--unavallable .vip-account__banner {
+    min-height: 182px;
+  }
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 679.98px) {
   .vip-account__invite {
     flex-direction: column;
     align-items: stretch;
@@ -981,6 +1000,7 @@ body.vip-status--unavallable .vip-account__title {
   }
   .vip-account__description {
     max-width: 260px;
+    line-height: 20px;
   }
   .vip-account__actions {
     margin-top: auto;
@@ -1023,23 +1043,33 @@ body.vip-status--unavallable .vip-account__title {
     padding: 6px 8px;
   }
   .vip-deposits__head {
+    margin-bottom: 16px;
     gap: 8px;
   }
   .vip-deposit__button {
-    gap: 8px;
-    padding: 8px;
+    gap: 4px;
+    padding: 5px 6px;
+  }
+  .vip-deposit__icon {
+    flex-basis: 28px;
+    height: 28px;
   }
   .vip-deposit__status {
+    display: flex;
+    align-items: center;
     font-size: 11px;
+    line-height: 13px;
   }
   .vip-deposit__amount {
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 20px;
   }
   .vip-deposit__date {
-    flex: 0 1 104px;
+    flex: 0 0 auto;
+    max-width: 34%;
   }
-  body.vip-status--unavallable .vip-account__banner {
-    min-height: 230px;
+  .vip-deposit__date span {
+    font-size: 13px;
   }
 }
 .vip-progress__error,
@@ -1325,6 +1355,11 @@ body.vip-status--unavallable .vip-progress__unavailable-bar {
   line-height: 16px;
 }
 .vip-next-card__amount {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   display: block;
   font-family: "Zalando Sans Expanded", "Manrope", sans-serif;
   font-size: 28px;
@@ -1872,8 +1907,8 @@ body.vip-status--unavallable .vip-next__btn {
   position: absolute;
   top: 0;
   right: 0;
-  width: 170px;
-  height: 170px;
+  width: min(32%, 170px);
+  height: auto;
   -o-object-fit: contain;
      object-fit: contain;
   pointer-events: none;
@@ -1974,13 +2009,12 @@ body.vip-status--unavallable .vip-next__btn {
 @media screen and (max-width: 767.98px) {
   .perk-card h3 {
     max-width: 100%;
-    padding-right: 36px;
+    padding-right: 29%;
+    overflow-wrap: anywhere;
     font-size: 24px;
   }
   .perk-card__image {
-    width: 145px;
-    height: 145px;
-    opacity: 0.6;
+    width: min(30%, 145px);
   }
   .perk-card__inner {
     min-height: 248px;
@@ -3474,11 +3508,11 @@ body.vip-status--unavallable .vip-perks .perk-ribbon {
   --popup-glow: rgba(255, 89, 0, 0.4);
   box-sizing: border-box;
   width: 600px;
-  max-width: calc(100% - 32px);
+  max-width: 100%;
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: 24px;
+  padding: 20px 24px 24px;
   border: 1px solid #16162c;
   border-radius: 18px;
   background: #0C0C18;
@@ -3486,6 +3520,7 @@ body.vip-status--unavallable .vip-perks .perk-ribbon {
   font-family: "Manrope", sans-serif;
   font-size: 14px;
   line-height: 140%;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -3610,7 +3645,7 @@ body.vip-status--unavallable .vip-perks .perk-ribbon {
   align-items: flex-start;
   gap: 8px;
   margin-top: 20px;
-  padding: 12px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: #16162c;
   color: #9caac4;
@@ -3636,12 +3671,11 @@ body.vip-status--unavallable .vip-perks .perk-ribbon {
 .vip-modal .is-muted {
   color: #9caac4;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-modal {
-    max-width: 100%;
     max-height: calc(100vh - 24px);
     max-height: calc(100dvh - 24px);
-    padding: 24px 12px;
+    padding: 20px 12px 24px;
   }
   .vip-modal__actions {
     flex-direction: column;
@@ -3674,7 +3708,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-progress-popup__totals {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
   align-items: end;
   gap: 12px;
 }
@@ -3689,16 +3723,28 @@ body.vip-status--vip-3 .vip-modal {
   font-size: 28px;
   font-weight: 600;
   line-height: 130%;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vip-progress-popup__pending {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .vip-progress-popup__remaining {
   display: block;
   font-size: 18px;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .vip-progress-popup__bar {
   display: block;
@@ -3784,15 +3830,15 @@ body.vip-status--vip-3 .vip-modal {
   color: #9caac4;
   line-height: 140%;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-progress-popup__periods {
     grid-template-columns: 1fr;
   }
   .vip-progress-popup__totals {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
   }
   .vip-progress-popup__confirmed {
-    font-size: 26px;
+    font-size: clamp(20px, 6.5vw, 26px);
   }
 }
 
@@ -3818,15 +3864,16 @@ body.vip-status--vip-3 .vip-modal {
   gap: 8px;
 }
 .vip-deposits-popup__credited strong {
-  min-width: 0;
   font-family: "Zalando Sans Expanded", sans-serif;
-  font-size: 36px;
+  font-size: clamp(20px, 7vw, 30px);
   font-style: italic;
   font-weight: 800;
   line-height: 130%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  overflow: hidden;
 }
 .vip-deposits-popup__pending {
   text-align: right;
@@ -3839,6 +3886,11 @@ body.vip-status--vip-3 .vip-modal {
   font-size: 18px;
 }
 .vip-deposits-popup__pending b {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-weight: 400;
 }
 .vip-deposits-popup__pending small {
@@ -3846,15 +3898,14 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-deposits-popup__list {
   display: grid;
-  grid-auto-rows: 58px;
+  grid-auto-rows: minmax(58px, auto);
   gap: 8px;
   overflow: visible;
 }
 .vip-deposits-popup__list.is-scrollable {
-  max-height: 190px;
+  max-height: 322px;
   overflow-y: auto;
   padding-right: 20px;
-  overscroll-behavior: contain;
   scrollbar-width: auto;
   scrollbar-color: auto;
 }
@@ -3882,9 +3933,9 @@ body.vip-status--vip-3 .vip-modal {
   text-align: center;
   color: #9caac4;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-deposits-popup__totals {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .vip-deposits-popup__pending {
     text-align: left;
@@ -3924,17 +3975,17 @@ body.vip-status--vip-3 .vip-modal {
   color: #9caac4;
 }
 .vip-popup-deposit__status > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .vip-popup-deposit__amount {
   display: block;
   font-size: 18px;
   line-height: 125%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  overflow: hidden;
 }
 .vip-popup-deposit__date {
   min-width: 0;
@@ -3943,28 +3994,32 @@ body.vip-status--vip-3 .vip-modal {
 .vip-popup-deposit__date span {
   display: block;
   font-size: 16px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .vip-popup-deposit__date small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .vip-popup-deposit.is-muted {
   color: #9caac4;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-popup-deposit {
-    grid-template-columns: 40px minmax(0, 1fr) 46px 12px;
-    gap: 8px;
-    padding: 8px;
+    grid-template-columns: 32px minmax(0, 1fr) auto 16px;
+    gap: 5px;
+    padding: 5px 6px;
+  }
+  .vip-popup-deposit__icon {
+    width: 32px;
+    height: 32px;
+  }
+  .vip-popup-deposit__date span {
+    font-size: 13px;
   }
   .vip-popup-deposit__amount {
     font-size: 16px;
   }
   .vip-popup-deposit__status {
+    line-height: 13px;
     font-size: 11px;
   }
 }
@@ -4000,7 +4055,11 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-deposit-detail__amount {
   margin: 4px 0 8px !important;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .vip-deposit-detail__date {
   font-size: 12px;
@@ -4031,7 +4090,7 @@ body.vip-status--vip-3 .vip-modal {
   overflow-wrap: anywhere;
   min-width: 0;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-deposit-detail__head {
     flex-direction: column;
     align-items: flex-start;
@@ -4041,6 +4100,7 @@ body.vip-status--vip-3 .vip-modal {
     width: 100%;
   }
   .vip-deposit-detail__fields > div {
+    line-height: 17px;
     flex-direction: column;
     gap: 2px;
     padding: 8px 12px;
@@ -4052,23 +4112,23 @@ body.vip-status--vip-3 .vip-modal {
 
 .vip-new-level {
   width: 400px;
-  padding: 32px 0 0;
+  padding: 44px 0 0;
   border: 0;
   background: transparent;
-  --level-background: url('../img/vip-popup-background-1.webp');
-  --level-cup: url('../img/vip-popup-cup-1.webp');
+  --level-background: url("../img/vip-popup-background-1.webp");
+  --level-cup: url("../img/vip-popup-cup-1.webp");
 }
 .vip-new-level[data-level="2"] {
-  --level-background: url('../img/vip-popup-background-2.webp');
-  --level-cup: url('../img/vip-popup-cup-2.webp');
+  --level-background: url("../img/vip-popup-background-2.webp");
+  --level-cup: url("../img/vip-popup-cup-2.webp");
 }
 .vip-new-level[data-level="3"] {
-  --level-background: url('../img/vip-popup-background-3.webp');
-  --level-cup: url('../img/vip-popup-cup-3.webp');
+  --level-background: url("../img/vip-popup-background-3.webp");
+  --level-cup: url("../img/vip-popup-cup-3.webp");
 }
 .vip-new-level[data-level="4"] {
-  --level-background: url('../img/vip-popup-background-4.webp');
-  --level-cup: url('../img/vip-popup-cup-4.webp');
+  --level-background: url("../img/vip-popup-background-4.webp");
+  --level-cup: url("../img/vip-popup-cup-4.webp");
 }
 .vip-new-level__surface {
   border-radius: 18px;
@@ -4089,7 +4149,7 @@ body.vip-status--vip-3 .vip-modal {
   right: 0;
   bottom: 0;
   width: 132px;
-  height: 86px;
+  height: 84px;
   background: var(--level-cup) center bottom/contain no-repeat;
   pointer-events: none;
 }
@@ -4118,7 +4178,7 @@ body.vip-status--vip-3 .vip-modal {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 76px;
+  min-height: 75px;
   padding: 12px;
   border-radius: 18px;
   background: rgba(5, 5, 10, 0.65);
@@ -4148,12 +4208,9 @@ body.vip-status--vip-3 .vip-modal {
   min-height: 40px;
   padding: 10px;
 }
-@media screen and (max-width: 767.98px) {
-  .vip-new-level {
-    padding: 32px 0 0;
-  }
+@media screen and (max-width: 599.98px) {
   .vip-new-level__body {
-    padding: 16px 12px 20px;
+    padding: 12px 12px 20px;
   }
 }
 
@@ -4213,7 +4270,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-limits-popup__band {
   position: relative;
-  padding: 12px 24px;
+  padding: 11px 24px;
   border-radius: 18px 18px 0 0;
   background: var(--popup-accent);
 }
@@ -4221,14 +4278,14 @@ body.vip-status--vip-3 .vip-modal {
   display: block;
   position: relative;
   z-index: 1;
-  padding-right: 42px;
+  padding-right: 80px;
   font-size: 14px;
   line-height: 140%;
 }
 .vip-limits-popup__band img {
   position: absolute;
-  width: 88px;
-  height: 88px;
+  width: 72px;
+  height: 72px;
   right: 16px;
   bottom: 0;
   -o-object-fit: contain;
@@ -4236,7 +4293,7 @@ body.vip-status--vip-3 .vip-modal {
   pointer-events: none;
 }
 .vip-limits-popup__body {
-  padding: 24px;
+  padding: 20px 24px 24px;
 }
 .vip-limits-popup__items {
   list-style: none;
@@ -4283,7 +4340,7 @@ body.vip-status--vip-3 .vip-modal {
 .vip-limits-popup__upgrade > div {
   position: relative;
   z-index: 1;
-  padding-right: 58px;
+  padding-right: 68px;
 }
 .vip-limits-popup__upgrade p {
   font-size: 14px;
@@ -4297,8 +4354,8 @@ body.vip-status--vip-3 .vip-modal {
   position: absolute;
   right: 8px;
   bottom: 0;
-  width: 90px;
-  height: 74px;
+  width: 72px;
+  height: 70px;
   -o-object-fit: contain;
      object-fit: contain;
   -o-object-position: bottom;
@@ -4325,18 +4382,20 @@ body.vip-status--vip-3 .vip-modal {
   outline: 2px solid var(--popup-accent);
   outline-offset: 3px;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-limits-popup {
     padding: 0;
   }
   .vip-limits-popup__body {
-    padding: 24px 12px;
+    padding: 20px 12px 24px;
   }
   .vip-limits-popup__band {
-    padding: 12px;
+    padding: 11px 12px;
   }
   .vip-limits-popup__band span {
-    padding-right: 65px;
+    padding-right: 76px;
+    font-size: 13px;
+    line-height: 20px;
   }
   .vip-limits-popup__items li {
     padding: 8px;
@@ -4360,7 +4419,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-methods-popup__band {
   position: relative;
-  padding: 12px 24px;
+  padding: 11px 24px;
   border-radius: 18px 18px 0 0;
   background: var(--popup-accent);
 }
@@ -4368,14 +4427,14 @@ body.vip-status--vip-3 .vip-modal {
   display: block;
   position: relative;
   z-index: 1;
-  padding-right: 42px;
+  padding-right: 80px;
   font-size: 14px;
   line-height: 140%;
 }
 .vip-methods-popup__band img {
   position: absolute;
-  width: 88px;
-  height: 88px;
+  width: 72px;
+  height: 72px;
   right: 16px;
   bottom: 0;
   -o-object-fit: contain;
@@ -4383,7 +4442,7 @@ body.vip-status--vip-3 .vip-modal {
   pointer-events: none;
 }
 .vip-methods-popup__body {
-  padding: 24px;
+  padding: 20px 24px 24px;
 }
 .vip-methods-popup__items {
   list-style: none;
@@ -4430,7 +4489,7 @@ body.vip-status--vip-3 .vip-modal {
 .vip-methods-popup__upgrade > div {
   position: relative;
   z-index: 1;
-  padding-right: 58px;
+  padding-right: 68px;
 }
 .vip-methods-popup__upgrade p {
   font-size: 14px;
@@ -4444,8 +4503,8 @@ body.vip-status--vip-3 .vip-modal {
   position: absolute;
   right: 8px;
   bottom: 0;
-  width: 90px;
-  height: 74px;
+  width: 72px;
+  height: 70px;
   -o-object-fit: contain;
      object-fit: contain;
   -o-object-position: bottom;
@@ -4472,18 +4531,20 @@ body.vip-status--vip-3 .vip-modal {
   outline: 2px solid var(--popup-accent);
   outline-offset: 3px;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-methods-popup {
     padding: 0;
   }
   .vip-methods-popup__body {
-    padding: 24px 12px;
+    padding: 20px 12px 24px;
   }
   .vip-methods-popup__band {
-    padding: 12px;
+    padding: 11px 12px;
   }
   .vip-methods-popup__band span {
-    padding-right: 65px;
+    padding-right: 76px;
+    font-size: 13px;
+    line-height: 20px;
   }
   .vip-methods-popup__items li {
     padding: 8px;
@@ -4522,7 +4583,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-processing-popup__band {
   position: relative;
-  padding: 12px 24px;
+  padding: 11px 24px;
   border-radius: 18px 18px 0 0;
   background: var(--popup-accent);
 }
@@ -4530,14 +4591,14 @@ body.vip-status--vip-3 .vip-modal {
   display: block;
   position: relative;
   z-index: 1;
-  padding-right: 42px;
+  padding-right: 80px;
   font-size: 14px;
   line-height: 140%;
 }
 .vip-processing-popup__band img {
   position: absolute;
-  width: 88px;
-  height: 88px;
+  width: 72px;
+  height: 72px;
   right: 16px;
   bottom: 0;
   -o-object-fit: contain;
@@ -4545,7 +4606,7 @@ body.vip-status--vip-3 .vip-modal {
   pointer-events: none;
 }
 .vip-processing-popup__body {
-  padding: 24px;
+  padding: 20px 24px 24px;
 }
 .vip-processing-popup__items {
   list-style: none;
@@ -4592,7 +4653,7 @@ body.vip-status--vip-3 .vip-modal {
 .vip-processing-popup__upgrade > div {
   position: relative;
   z-index: 1;
-  padding-right: 58px;
+  padding-right: 68px;
 }
 .vip-processing-popup__upgrade p {
   font-size: 14px;
@@ -4606,8 +4667,8 @@ body.vip-status--vip-3 .vip-modal {
   position: absolute;
   right: 8px;
   bottom: 0;
-  width: 90px;
-  height: 74px;
+  width: 72px;
+  height: 70px;
   -o-object-fit: contain;
      object-fit: contain;
   -o-object-position: bottom;
@@ -4634,18 +4695,20 @@ body.vip-status--vip-3 .vip-modal {
   outline: 2px solid var(--popup-accent);
   outline-offset: 3px;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-processing-popup {
     padding: 0;
   }
   .vip-processing-popup__body {
-    padding: 24px 12px;
+    padding: 20px 12px 24px;
   }
   .vip-processing-popup__band {
-    padding: 12px;
+    padding: 11px 12px;
   }
   .vip-processing-popup__band span {
-    padding-right: 65px;
+    padding-right: 76px;
+    font-size: 13px;
+    line-height: 20px;
   }
   .vip-processing-popup__items li {
     padding: 8px;
@@ -4673,7 +4736,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-odds-popup__band {
   position: relative;
-  padding: 12px 24px;
+  padding: 11px 24px;
   border-radius: 18px 18px 0 0;
   background: var(--popup-accent);
 }
@@ -4681,13 +4744,13 @@ body.vip-status--vip-3 .vip-modal {
   display: block;
   position: relative;
   z-index: 1;
-  padding-right: 42px;
+  padding-right: 80px;
   font-size: 14px;
   line-height: 140%;
 }
 .vip-odds-popup__band img {
   position: absolute;
-  width: 120px;
+  width: 88px;
   height: 72px;
   right: 0;
   bottom: 0;
@@ -4743,7 +4806,7 @@ body.vip-status--vip-3 .vip-modal {
 .vip-odds-popup__upgrade > div {
   position: relative;
   z-index: 1;
-  padding-right: 58px;
+  padding-right: 68px;
 }
 .vip-odds-popup__upgrade p {
   font-size: 14px;
@@ -4757,8 +4820,8 @@ body.vip-status--vip-3 .vip-modal {
   position: absolute;
   right: 8px;
   bottom: 0;
-  width: 90px;
-  height: 74px;
+  width: 72px;
+  height: 70px;
   -o-object-fit: contain;
      object-fit: contain;
   -o-object-position: bottom;
@@ -4786,7 +4849,7 @@ body.vip-status--vip-3 .vip-modal {
   outline: 2px solid var(--popup-accent);
   outline-offset: 3px;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-odds-popup {
     padding: 0;
   }
@@ -4794,10 +4857,12 @@ body.vip-status--vip-3 .vip-modal {
     padding: 20px 24px;
   }
   .vip-odds-popup__band {
-    padding: 12px;
+    padding: 11px 12px;
   }
   .vip-odds-popup__band span {
-    padding-right: 65px;
+    padding-right: 76px;
+    font-size: 13px;
+    line-height: 20px;
   }
   .vip-odds-popup__items li {
     padding: 8px;
@@ -4821,7 +4886,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-support-popup__band {
   position: relative;
-  padding: 12px 24px;
+  padding: 11px 24px;
   border-radius: 18px 18px 0 0;
   background: var(--popup-accent);
 }
@@ -4829,14 +4894,14 @@ body.vip-status--vip-3 .vip-modal {
   display: block;
   position: relative;
   z-index: 1;
-  padding-right: 42px;
+  padding-right: 80px;
   font-size: 14px;
   line-height: 140%;
 }
 .vip-support-popup__band img {
   position: absolute;
-  width: 88px;
-  height: 88px;
+  width: 72px;
+  height: 72px;
   right: 16px;
   bottom: 0;
   -o-object-fit: contain;
@@ -4844,7 +4909,7 @@ body.vip-status--vip-3 .vip-modal {
   pointer-events: none;
 }
 .vip-support-popup__body {
-  padding: 24px;
+  padding: 20px 24px 24px;
 }
 .vip-support-popup__items {
   list-style: none;
@@ -4891,7 +4956,7 @@ body.vip-status--vip-3 .vip-modal {
 .vip-support-popup__upgrade > div {
   position: relative;
   z-index: 1;
-  padding-right: 58px;
+  padding-right: 68px;
 }
 .vip-support-popup__upgrade p {
   font-size: 14px;
@@ -4905,8 +4970,8 @@ body.vip-status--vip-3 .vip-modal {
   position: absolute;
   right: 8px;
   bottom: 0;
-  width: 90px;
-  height: 74px;
+  width: 72px;
+  height: 70px;
   -o-object-fit: contain;
      object-fit: contain;
   -o-object-position: bottom;
@@ -4933,18 +4998,20 @@ body.vip-status--vip-3 .vip-modal {
   outline: 2px solid var(--popup-accent);
   outline-offset: 3px;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 599.98px) {
   .vip-support-popup {
     padding: 0;
   }
   .vip-support-popup__body {
-    padding: 24px;
+    padding: 20px 12px 24px;
   }
   .vip-support-popup__band {
-    padding: 12px;
+    padding: 11px 12px;
   }
   .vip-support-popup__band span {
-    padding-right: 65px;
+    padding-right: 76px;
+    font-size: 13px;
+    line-height: 20px;
   }
   .vip-support-popup__items li {
     padding: 8px;
@@ -4952,12 +5019,6 @@ body.vip-status--vip-3 .vip-modal {
   }
 }
 
-.vip-support-popup__band {
-  overflow: hidden;
-}
-.vip-support-popup__band img {
-  bottom: -20px;
-}
 .vip-support-popup__channels {
   display: grid;
   gap: 8px;
@@ -5078,17 +5139,18 @@ body.vip-status--vip-3 .vip-modal {
   padding: 0;
 }
 .vip-timer-popup__body {
-  padding: 24px;
+  padding: 20px 24px 24px;
 }
 .vip-timer-popup .vip-modal__head {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .vip-timer-popup__label {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  margin-bottom: 6px !important;
+  line-height: 16px;
+  margin-bottom: 8px !important;
 }
 .vip-timer-popup__label img {
   width: 16px;
@@ -5119,7 +5181,7 @@ body.vip-status--vip-3 .vip-modal {
   position: relative;
   display: inline-grid;
   flex: 0 0 auto;
-  height: 1.2em;
+  height: 1.1em;
   clip-path: inset(0 -0.15em);
 }
 .vip-timer-popup__digit {
@@ -5132,7 +5194,11 @@ body.vip-status--vip-3 .vip-modal {
   grid-area: 1/1;
   text-align: center;
 }
-.vip-timer-popup__dates {
+.vip-timer-popup .vip-modal__note {
+  padding: 8px 12px;
+}
+.vip-timer-popup small.vip-timer-popup__dates {
+  line-height: 1.2;
   margin-bottom: 20px;
 }
 .vip-timer-popup__progress {
@@ -5140,23 +5206,34 @@ body.vip-status--vip-3 .vip-modal {
   border: 1px solid #16162c;
   border-radius: 14px;
 }
+.vip-timer-popup__progress > small {
+  line-height: 12px;
+}
 .vip-timer-popup__amounts {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 12px;
   justify-content: space-between;
   margin-top: 4px;
 }
 .vip-timer-popup__amounts strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 26px;
-  line-height: 130%;
+  line-height: 116%;
   font-weight: 600;
 }
 .vip-timer-popup__amounts span {
+  text-align: right;
   min-width: 0;
+  max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
   color: #9caac4;
   font-size: 18px;
 }
@@ -5170,7 +5247,7 @@ body.vip-status--vip-3 .vip-modal {
 }
 .vip-timer-popup__offer {
   position: relative;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid #68503a;
   background: #35261b;
   border-radius: 8px;
@@ -5178,18 +5255,21 @@ body.vip-status--vip-3 .vip-modal {
 .vip-timer-popup__offer > div {
   position: relative;
   z-index: 1;
-  padding-right: 50px;
+  padding-right: 62px;
+  font-size: 13px;
+  line-height: 16px;
 }
 .vip-timer-popup__offer small {
   margin-top: 4px;
+  line-height: 15px;
   color: #a88c79;
 }
 .vip-timer-popup__offer img {
   position: absolute;
   right: 4px;
   bottom: 0;
-  width: 90px;
-  height: 74px;
+  width: 70px;
+  height: 64px;
   -o-object-fit: contain;
      object-fit: contain;
 }
@@ -5249,15 +5329,16 @@ body.vip-status--vip-3 .vip-modal {
   -o-object-fit: contain;
      object-fit: contain;
 }
-@media screen and (max-width: 767.98px) {
+@media screen and (max-width: 511.98px) {
   .vip-timer-popup__body {
-    padding: 24px 12px;
+    padding: 20px 12px 24px;
   }
   .vip-timer-popup h2 {
     font-size: 28px;
   }
   .vip-timer-popup__amounts strong {
-    font-size: 24px;
-    flex-shrink: 0;
+    font-size: 22px;
   }
-}/*# sourceMappingURL=style2.css.map */
+}
+
+/*# sourceMappingURL=style2.css.map */

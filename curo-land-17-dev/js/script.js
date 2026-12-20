@@ -1,7 +1,7 @@
 import { initHeader } from "./header.js";
 import { initVipVisibility } from "./vip-status.js";
 import { initVipPerks } from "./vip-perks.js";
-import { refreshVipData, showVipDataError } from "./vip-integration.js";
+import { refreshVipData } from "./vip-integration.js";
 import "./vip-popups.js";
 
 window.setVipStatus = initVipVisibility;
@@ -14,8 +14,18 @@ document.addEventListener("DOMContentLoaded", () => {
   initVipPerks();
 
   if (document.body.hasAttribute("data-vip-integration")) {
-    showVipDataError();
-    refreshVipData();
+    const sections = document.querySelectorAll("section[data-vip-visible]:not([hidden])");
+    sections.forEach((section) => {
+      section.inert = true;
+      section.setAttribute("aria-busy", "true");
+    });
+
+    refreshVipData().finally(() => {
+      sections.forEach((section) => {
+        section.inert = false;
+        section.removeAttribute("aria-busy");
+      });
+    });
   }
 });
 

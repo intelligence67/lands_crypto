@@ -478,8 +478,8 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 170px;
-    height: 170px;
+    width: min(32%, 170px);
+    height: auto;
     object-fit: contain;
     pointer-events: none;
   }
@@ -596,14 +596,13 @@
   @include breakpoint($bp-md) {
     h3 {
       max-width: 100%;
-      padding-right: 36px;
+      padding-right: 29%;
+      overflow-wrap: anywhere;
       font-size: 24px;
     }
 
     &__image {
-      width: 145px;
-      height: 145px;
-      opacity: 0.6;
+      width: min(30%, 145px);
     }
 
     &__inner {

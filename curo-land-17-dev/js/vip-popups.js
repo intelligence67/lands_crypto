@@ -121,7 +121,7 @@ function renderVipPopupDeposits() {
       ${popupIcon("next", "", 16)}
     </button>`;
   }).join("");
-  modal.querySelector(".vip-deposits-popup__list").classList.toggle("is-scrollable", !depositsUnavailable && data.deposits.length > 3);
+  modal.querySelector(".vip-deposits-popup__list").classList.toggle("is-scrollable", !depositsUnavailable && data.deposits.length > 5);
   modal.querySelector(".vip-deposits-popup__list").scrollTop = popupListScroll;
   modal.setAttribute("aria-label", "Todos los depósitos");
 }
@@ -189,7 +189,10 @@ function openVipPopup(view, id, opener = document.activeElement) {
     ? [...modal.querySelectorAll("[data-popup-deposit]")].find((item) => item.dataset.popupDeposit === popupDepositId)
     : null;
   (backTo || [...modal.querySelectorAll("[data-popup-close]")].find((item) => !item.closest("[hidden]")))?.focus({ preventScroll: true });
-  if (view === "deposits") popupDepositId = null;
+  if (view === "deposits") {
+    backTo?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    popupDepositId = null;
+  }
 }
 function closeVipPopup() {
   stopVipCountdown();
@@ -204,6 +207,7 @@ function closeVipPopup() {
   window.scrollTo(0, popupScroll);
   if (popupOpener?.isConnected) popupOpener.focus({ preventScroll: true });
   popupDepositId = null;
+  popupListScroll = 0;
 }
 function emitVipPopupAction(action) {
   const deposit = vipPopupData.deposits.find((item) => item.id === popupDepositId);
@@ -484,6 +488,7 @@ function renderVipSupport() {
   modal.querySelector("h2").textContent = "Soporte VIP" + (active ? " " + roman : "");
   const band = modal.querySelector(".vip-support-popup__band");
   band.hidden = !active;
+  modal.classList.toggle("has-band", active);
   band.querySelector("span").textContent = labels[level];
   band.querySelector("img").src = `./img/vip-icons-table/vip-icon-${Math.max(1, level)}_3.webp`;
   const intro = modal.querySelector(".vip-modal__intro");

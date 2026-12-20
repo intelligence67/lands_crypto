@@ -192,12 +192,18 @@ export function showVipDataError() {
 
 export function applyVipData(data) {
   const missingProgress = !data.progress || typeof data.progress !== 'object' || Array.isArray(data.progress);
-  if (missingProgress && data.isVip !== false) { showVipDataError(); return; }
   const p = missingProgress ? {} : data.progress;
   const parsedLevel = number(p.observedTier) ?? number(data.level) ?? number((data.levelName || p.tierName || '').match(/\d+/)?.[0]);
-  const noVip = p.programMembership === 'no-vip' || p.programMembership === 'none' || data.isVip === false || parsedLevel === 0;
-  if (!noVip && ![1, 2, 3, 4].includes(parsedLevel)) { showVipDataError(); return; }
-  if (['unavailable', 'error', 'inactive', 'expired'].includes(p.status)) { showVipDataError(); return; }
+  const membership = String(p.programMembership ?? data.programMembership ?? '').toLowerCase().replace(/_/g, '-');
+  const status = String(p.status ?? data.status ?? '').toLowerCase();
+  const noVip = [false, 0, 'false', '0'].includes(data.isVip)
+    || ['no-vip', 'none'].includes(membership)
+    || parsedLevel === 0;
+  if (!noVip && (missingProgress || ![1, 2, 3, 4].includes(parsedLevel)
+    || ['unavailable', 'error', 'inactive', 'expired'].includes(status))) {
+    showVipDataError();
+    return;
+  }
   const level = noVip ? 0 : parsedLevel;
   const currency = p.currency || 'ARS';
   const confirmed = number(p.qualifyingTotals?.[currency]) ?? number(p.qualifyingDeposits);
@@ -382,7 +388,8 @@ function renderWithdrawals(block) {
 
 
 function renderVipContent(data) {
-  const content = Object.fromEntries((data.content || []).map((item) => [item.type, item]));
+  const blocks = Array.isArray(data.content) ? data.content : [];
+  const content = Object.fromEntries(blocks.filter(Boolean).map((item) => [item.type, item]));
   renderVipLevel(data);
   renderBigWins(content.bigWins);
   renderMonthlyWins(content.monthlyWins);
@@ -390,12 +397,19 @@ function renderVipContent(data) {
 }
 
 export async function refreshVipData() {
+  let data;
   try {
-    const data = await loadVipStatus();
+    data = await loadVipStatus();
     applyVipData(data);
-    renderVipContent(data);
   } catch (error) {
     showVipDataError();
     console.error("VIP request failed:", error.message);
+    return;
+  }
+
+  try {
+    renderVipContent(data);
+  } catch (error) {
+    console.error("VIP content failed:", error.message);
   }
 }
