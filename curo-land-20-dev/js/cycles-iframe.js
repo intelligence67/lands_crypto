@@ -1,6 +1,6 @@
 import { getSiteLocale, initCycles } from './cycles-ui.js';
 import { renderCycleStates } from './cycles-state.js';
-import { loadPlayerQuests, normalizeQuest } from './cycles-api.js';
+import { loadQuests, normalizeQuest } from './cycles-api.js';
 
 const sections = {
   'elegi-tu-ciclo': ['catalogue', 'CuatroCiclos'],
@@ -10,6 +10,13 @@ const sections = {
   'otros-desafios': ['other', 'Otros'],
   bonus: ['bonus', 'Diarios'],
 };
+
+const params = new URLSearchParams(location.search);
+const playerId = params.get('playerId');
+const guest = playerId === null;
+const locale = getSiteLocale();
+const registration = `https://cuatrobet.com/${locale}/regtel/1`;
+const registerLabel = locale === 'en' ? 'Register' : 'Registrate';
 
 const questsByCard = new WeakMap();
 
@@ -47,6 +54,7 @@ function createCard(quest) {
     head.append(element('span', 'cycle-card__bonus-label', quest.category), title, image);
   } else {
     if (quest.section === 'other') head.textContent = quest.category;
+    else if (guest && quest.category) head.append(element('span', 'cycle-card__guest', quest.category));
     else if (quest.category) body.append(element('p', 'cycle-card__category', quest.category));
     body.append(title);
     reward.append(image);
@@ -55,9 +63,15 @@ function createCard(quest) {
 
   reward.hidden = !quest.reward && !quest.description;
   const actions = element('div', 'cycle-card__actions');
-  const action = element('button', 'btn cycle-card__action', 'Ver detalles');
+  const action = element(guest ? 'a' : 'button', 'btn cycle-card__action', guest ? registerLabel : 'Ver detalles');
+  if (guest) {
+    action.href = registration;
+    action.target = '_top';
+  } else {
+    action.type = 'button';
+  }
   const info = element('button', 'cycle-card__info', 'ⓘ');
-  action.type = info.type = 'button';
+  info.type = 'button';
   info.setAttribute('aria-label', 'Condiciones: ' + quest.title);
   actions.append(action, info);
   body.append(reward, actions);
@@ -103,7 +117,8 @@ function createSection(section, quests) {
 
 function renderModal(dialog, card) {
   const quest = questsByCard.get(card);
-  const { modal, modalImage, href } = quest;
+  const { modal, modalImage } = quest;
+  const href = guest ? registration : quest.href;
   const content = dialog.querySelector('.cycles-modal__details');
   dialog.querySelector('.cycles-modal__header').textContent = modal.label || 'Condiciones del desafío';
   dialog.querySelector('h2').textContent = modal.title || quest.title;
@@ -140,7 +155,7 @@ function renderModal(dialog, card) {
       actions.append(close);
     }
     if (href) {
-      const link = element('a', 'btn', modal.cta.label || 'Ir al desafío');
+      const link = element('a', 'btn', guest ? registerLabel : modal.cta.label || 'Ir al desafío');
       link.href = href;
       link.target = '_top';
       actions.append(link);
@@ -154,16 +169,13 @@ async function initPlayer() {
   const nav = document.querySelector('.cycles-hero__tags');
   const link = document.querySelector('.cycles-hero__content .btn');
   const message = content.querySelector('[role="status"]');
-  const params = new URLSearchParams(location.search);
-  const playerId = params.get('playerId');
-  const locale = getSiteLocale();
   const currency = params.get('currency') || 'ARS';
   try {
-    if (!/^\d+$/.test(playerId)) {
+    if (!guest && !/^\d+$/.test(playerId)) {
       message.textContent = 'El ID del jugador no es válido.';
       return;
     }
-    const data = await loadPlayerQuests(playerId, locale, currency);
+    const data = await loadQuests(playerId, locale, currency);
     const blocks = document.createDocumentFragment();
     const quests = [];
     for (const [index, section] of data.sections.entries()) {
@@ -181,7 +193,7 @@ async function initPlayer() {
       blocks.append(block);
     }
     if (!blocks.childElementCount) {
-      message.textContent = 'No hay desafíos disponibles para este jugador.';
+      message.textContent = locale === 'en' ? 'No challenges available yet.' : 'Todavía no hay desafíos disponibles.';
       return;
     }
     content.replaceChildren(blocks);
@@ -189,7 +201,7 @@ async function initPlayer() {
       message.textContent = 'Mostramos los últimos datos disponibles. El progreso puede haber cambiado.';
       content.prepend(message);
     }
-    renderCycleStates(Object.fromEntries(quests.map((quest) => [quest.id, quest])));
+    if (!guest) renderCycleStates(Object.fromEntries(quests.map((quest) => [quest.id, quest])));
     link.href = nav.firstElementChild.href;
     link.hidden = false;
   } catch (error) {
@@ -203,7 +215,7 @@ async function initPlayer() {
   } finally {
     content.setAttribute('aria-busy', 'false');
     nav.hidden = !nav.childElementCount;
-    initCycles(true, renderModal);
+    initCycles(!guest, renderModal);
   }
 }
 

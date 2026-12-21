@@ -26,12 +26,13 @@ function formatRemaining(milliseconds) {
 
 function updateTimers() {
   const now = Date.now();
-  timers.forEach(({ badge, endsAt }, card) => {
+  timers.forEach(({ badge, startsAt, endsAt }, card) => {
     if (!card.isConnected) {
       timers.delete(card);
       return;
     }
-    const remaining = endsAt - now;
+    const pending = startsAt > now;
+    const remaining = (pending ? startsAt : endsAt) - now;
     const value = badge.querySelector('.cycle-card__timer-value');
     if (remaining <= 0) {
       badge.classList.add('is-expired');
@@ -44,7 +45,9 @@ function updateTimers() {
       action.setAttribute('aria-disabled', 'false');
       timers.delete(card);
     } else if (value) {
-      value.textContent = formatRemaining(remaining);
+      const time = formatRemaining(remaining);
+      value.textContent = pending ? 'Empieza en ' + time : time;
+      badge.setAttribute('aria-label', pending ? value.textContent : 'Tiempo restante: ' + time);
     }
   });
   if (!timers.size && timerId) {
@@ -57,15 +60,16 @@ function createBadge(card, data) {
   const badge = document.createElement('span');
   badge.className = 'cycle-card__badge';
   const endsAt = data.endsAt ? Date.parse(data.endsAt) : NaN;
-  if (Number.isFinite(endsAt)) {
+  const startsAt = Date.parse(data.startsAt);
+  const timed = ['active', 'available', 'waiting', 'upcoming'].includes(data.status);
+  if (timed && Number.isFinite(endsAt) && !(startsAt >= endsAt)) {
     const icon = document.createElement('span');
     icon.className = 'cycle-card__timer-icon';
     icon.setAttribute('aria-hidden', 'true');
     const value = document.createElement('span');
     value.className = 'cycle-card__timer-value';
     badge.append(icon, value);
-    badge.setAttribute('aria-label', 'Tiempo restante');
-    timers.set(card, { badge, endsAt });
+    timers.set(card, { badge, startsAt, endsAt });
   } else {
     badge.textContent = data.badge || labels[data.status].badge;
   }

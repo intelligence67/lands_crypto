@@ -1,5 +1,5 @@
 const API_TOKEN = 'h6OtS7v77XaquTR7iUBASu0SQCuU0YpM3X1hqW0aTs3u6fxE8ne3saqm238Mrm0D';
-const API_URL = 'https://cbaiendpnt.site/links/api/public/cuatrociclos/test/quests';
+const API_URL = 'https://cbaiendpnt.site/links/api/public/cuatrociclos/';
 
 const statuses = {
   started: 'active',
@@ -17,7 +17,7 @@ function imageUrl(ref) {
   if (typeof ref !== 'string') return '';
   ref = ref.trim();
   if (/^[\w-]+\.(webp|png|jpe?g|svg|avif)$/i.test(ref)) return './img/' + ref;
-  if (/^https:\/\//i.test(ref) || /^\/[\w-]/.test(ref)) return ref;
+  if (/^https:\/\//i.test(ref) || /^\/[\w-]/.test(ref)) return new URL(ref, API_URL).href;
   return '';
 }
 
@@ -55,25 +55,30 @@ export function normalizeQuest(item, section) {
     current: Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) : null,
     target: 100,
     unit: '%',
-    endsAt: item.endsAt,
+    startsAt: item.timing?.startsAt,
+    endsAt: item.timing?.endsAt,
   };
 }
 
-export async function loadPlayerQuests(playerId, locale, currency) {
-  const token = API_TOKEN.trim().replace(/^Bearer\s+/i, '');
-  if (!token) throw new Error('Falta API_TOKEN en js/cycles-api.js');
+export async function loadQuests(playerId, locale, currency) {
+  const guest = playerId === null;
+  const url = new URL(guest ? 'catalog' : 'test/quests', API_URL);
+  const headers = { Accept: 'application/json' };
+  url.searchParams.set('locale', locale);
+  if (!guest) {
+    const token = API_TOKEN.trim().replace(/^Bearer\s+/i, '');
+    if (!token) throw new Error('Falta API_TOKEN en js/cycles-api.js');
+    headers.Authorization = `Bearer ${token}`;
+    url.searchParams.set('playerId', playerId);
+    url.searchParams.set('currency', currency);
+  }
 
-  const url = new URL(API_URL);
-  url.search = new URLSearchParams({ playerId, locale, currency });
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 18000);
   try {
     const response = await fetch(url, {
       method: 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/json',
-      },
+      headers,
       signal: controller.signal,
       cache: 'no-store',
       redirect: 'error',
