@@ -5,17 +5,26 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function initCyclesImages() {
   const selector = '.cycle-card__art, .cycles-collections__item img, .cycles-modal__image';
 
+  function handleError(image) {
+    if (image.dataset.fallback) {
+      image.src = image.dataset.fallback;
+      delete image.dataset.fallback;
+    } else {
+      image.hidden = true;
+    }
+  }
+
   document.addEventListener('error', (event) => {
     const image = event.target;
-    if (image instanceof HTMLImageElement && image.matches(selector)) image.hidden = true;
+    if (image instanceof HTMLImageElement && image.matches(selector)) handleError(image);
   }, true);
 
   document.querySelectorAll(selector).forEach((image) => {
-    if (image.complete && !image.naturalWidth) image.hidden = true;
+    if (image.complete && !image.naturalWidth) handleError(image);
   });
 }
 
-function initCyclesModal(isUser) {
+function initCyclesModal(isUser, renderModal) {
   const modal = document.querySelector('.cycles-modal');
   const main = document.querySelector('main');
   if (!modal || !main) return;
@@ -26,17 +35,21 @@ function initCyclesModal(isUser) {
     event.preventDefault();
     if (button.getAttribute('aria-disabled') === 'true') return;
     const card = button.closest('.cycle-card');
-    const title = card.querySelector('h3').textContent.trim();
-    const reward = card.querySelector('.cycle-card__reward');
-    modal.querySelector('h2').textContent = title;
-    modal.querySelector('.cycles-modal__task').textContent = card.dataset.task || title;
-    const artwork = card.querySelector('.cycle-card__art');
-    const image = modal.querySelector('.cycles-modal__image');
-    image.hidden = !artwork || artwork.hidden;
-    if (image.hidden) image.removeAttribute('src');
-    else image.src = artwork.src;
-    modal.querySelector('.cycles-modal__reward').textContent = reward.querySelector('strong').textContent;
-    modal.querySelector('.cycles-modal__description').textContent = reward.querySelector('p').textContent;
+    if (renderModal) {
+      renderModal(modal, card);
+    } else {
+      const title = card.querySelector('h3').textContent.trim();
+      const reward = card.querySelector('.cycle-card__reward');
+      modal.querySelector('h2').textContent = title;
+      modal.querySelector('.cycles-modal__task').textContent = card.dataset.task || title;
+      const artwork = card.querySelector('.cycle-card__art');
+      const image = modal.querySelector('.cycles-modal__image');
+      image.hidden = !artwork || artwork.hidden;
+      if (image.hidden) image.removeAttribute('src');
+      else image.src = artwork.src;
+      modal.querySelector('.cycles-modal__reward').textContent = reward.querySelector('strong').textContent;
+      modal.querySelector('.cycles-modal__description').textContent = reward.querySelector('p').textContent;
+    }
     modal.showModal();
     modal.scrollTop = 0;
   });
@@ -170,10 +183,10 @@ function initCyclesSlider(track) {
   updateArrows();
 }
 
-export function initCycles(isUser) {
+export function initCycles(isUser, renderModal) {
   initCyclesImages();
   initCyclesCounts();
-  initCyclesModal(isUser);
+  initCyclesModal(isUser, renderModal);
   initCyclesFaq();
   document.querySelectorAll('.cycles-grid--scroll').forEach(initCyclesSlider);
   initCyclesTop();

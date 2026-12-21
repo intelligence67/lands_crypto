@@ -146,9 +146,21 @@ button:focus-visible,
 }
 
 .cycles-content > [role='status'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   padding: 32px 12px;
   color: $color-muted;
   text-align: center;
+
+  .btn {
+    font: inherit;
+
+    @include breakpoint($bp-sm) {
+      width: 100%;
+    }
+  }
 }
 
 .cycles-hero__tags[hidden],

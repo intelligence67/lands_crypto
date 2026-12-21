@@ -299,8 +299,8 @@
     }
   }
 
-  &[data-cycle-id="deposit-4-days"] .cycle-card__art,
-  &[data-cycle-id="power-up"] .cycle-card__art {
+  .cycle-card__art[src$="cycles-reward-deposit-four-days.webp"],
+  .cycle-card__art[src$="cycles-reward-power-up.webp"] {
     -webkit-mask-image: linear-gradient(#000 55%, transparent 78%);
     mask-image: linear-gradient(#000 55%, transparent 78%);
   }

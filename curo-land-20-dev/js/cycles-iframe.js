@@ -1,33 +1,17 @@
 import { initCycles } from './cycles-ui.js';
 import { renderCycleStates } from './cycles-state.js';
-import { renderCollectionProgress } from './cycles-collections.js';
-import { loadPlayerQuests, loadPlayerCollections } from './cycles-players.js';
+import { loadPlayerQuests, normalizeQuest } from './cycles-api.js';
 
-const sections = [
-  {
-    id: 'catalogue',
-    label: 'CuatroCiclos',
-    title: 'Elegí',
-    accent: 'tu ciclo',
-    description: 'Seguí el progreso de tus ciclos y reclamá las recompensas disponibles.',
-  },
-  {
-    id: 'deposits',
-    label: 'Depósitos',
-    title: 'Desafíos de',
-    accent: 'depósito',
-    description: 'Cada ciclo tiene su propio progreso y recompensa.',
-  },
-  {
-    id: 'more',
-    label: 'Recurrentes',
-    title: 'Más',
-    accent: 'ciclos',
-    description: 'Desafíos que podés volver a completar.',
-  },
-  { id: 'other', label: 'Otros', title: 'Otros', accent: 'desafíos' },
-  { id: 'bonus', label: 'Diarios', title: 'Bonus', description: 'Para cada día y fechas especiales' },
-];
+const sections = {
+  'elegi-tu-ciclo': ['catalogue', 'CuatroCiclos'],
+  'deposit-challenges': ['deposits', 'Depósitos'],
+  turnover: ['turnover', 'Cajas'],
+  'mas-ciclos': ['more', 'Recurrentes'],
+  'otros-desafios': ['other', 'Otros'],
+  bonus: ['bonus', 'Diarios'],
+};
+
+const questsByCard = new WeakMap();
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -36,20 +20,26 @@ function element(tag, className, text) {
   return node;
 }
 
+function rewardImage(className, src) {
+  const image = element('img', className);
+  const placeholder = './img/cycles-how-reward-artwork.webp';
+  image.alt = '';
+  if (src && src !== placeholder) image.dataset.fallback = placeholder;
+  image.src = src || placeholder;
+  return image;
+}
+
 function createCard(quest) {
   const bonus = quest.section === 'bonus';
   const card = element('article', 'cycle-card');
   card.dataset.cycleId = quest.id;
-  if (quest.task) card.dataset.task = quest.task;
+  questsByCard.set(card, quest);
 
   const head = element('div', 'cycle-card__head');
   const body = element('div', 'cycle-card__body');
   const title = element('h3', '', quest.title);
   const reward = element('div', 'cycle-card__reward');
-  const image = element('img', 'cycle-card__art');
-  if (quest.image) image.src = './img/' + quest.image;
-  else image.hidden = true;
-  image.alt = '';
+  const image = rewardImage('cycle-card__art', quest.image);
   image.loading = 'lazy';
 
   if (bonus) {
@@ -63,6 +53,7 @@ function createCard(quest) {
   }
   reward.append(element('strong', '', quest.reward), element('p', '', quest.description));
 
+  reward.hidden = !quest.reward && !quest.description;
   const actions = element('div', 'cycle-card__actions');
   const action = element('button', 'btn cycle-card__action', 'Ver detalles');
   const info = element('button', 'cycle-card__info', 'ⓘ');
@@ -110,36 +101,52 @@ function createSection(section, quests) {
   return block;
 }
 
-function createAlbum(collections) {
-  const block = element('section', 'cycles-section cycles-collections');
-  block.id = 'cycles-collections';
-  const container = element('div', 'container');
-  const panel = element('div', 'cycles-collections__panel');
-  const heading = element('div', 'cycles-section__heading');
-  const title = element('h2', 'cycles-title', 'Álbum de ');
-  title.append(element('span', '', 'stickers'));
-  heading.append(title);
+function renderModal(dialog, card) {
+  const quest = questsByCard.get(card);
+  const { modal, modalImage, href } = quest;
+  const content = dialog.querySelector('.cycles-modal__details');
+  dialog.querySelector('.cycles-modal__header').textContent = modal.label || 'Condiciones del desafío';
+  dialog.querySelector('h2').textContent = modal.title || quest.title;
+  content.replaceChildren();
 
-  const grid = element('div', 'cycles-collections__grid cycles-grid--scroll');
-  for (const [id, collection] of Object.entries(collections)) {
-    const item = element('div', 'cycles-collections__item');
-    item.dataset.collectionId = id;
-    const image = element('img');
-    image.src = './img/cycles-collection-' + id + '.webp';
-    image.loading = 'lazy';
-    image.alt = '';
-    const progress = element('span', 'cycles-collections__progress');
-    progress.setAttribute('role', 'progressbar');
-    progress.setAttribute('aria-label', collection.title);
-    progress.append(element('span'));
-    item.append(image, element('span', '', collection.title), progress);
-    grid.append(item);
+  function row(heading, text) {
+    if (!text) return;
+    const block = element('div', 'cycles-modal__row');
+    if (heading) block.append(element('span', '', heading));
+    block.append(element('p', '', text));
+    content.append(block);
   }
 
-  panel.append(heading, grid);
-  container.append(panel);
-  block.append(container);
-  return block;
+  row('', modal.intro);
+  const task = modal.whatToDo?.body || (!modal.intro && quest.task);
+  row(modal.whatToDo?.heading || 'Qué tenés que hacer', task);
+  row(modal.howItCounts?.heading || 'Cómo se cuenta', modal.howItCounts?.body);
+
+  const reward = modal.reward;
+  if (reward?.title || reward?.description) {
+    const block = element('div', 'cycles-modal__row cycles-modal__row--reward');
+    block.append(rewardImage('cycles-modal__image', modalImage));
+    block.append(element('span', '', reward.heading || 'Recompensa'));
+    if (reward.title) block.append(element('p', 'cycles-modal__reward', reward.title));
+    if (reward.description) block.append(element('p', 'cycles-modal__description', reward.description));
+    content.append(block);
+  }
+  row(modal.info?.heading, modal.info?.body);
+  if (href || modal.secondaryCta?.label) {
+    const actions = element('div', 'cycles-modal__actions');
+    if (modal.secondaryCta?.label) {
+      const close = element('button', 'cycles-modal__login', modal.secondaryCta.label);
+      close.onclick = () => dialog.close();
+      actions.append(close);
+    }
+    if (href) {
+      const link = element('a', 'btn', modal.cta.label || 'Ir al desafío');
+      link.href = href;
+      link.target = '_top';
+      actions.append(link);
+    }
+    content.append(actions);
+  }
 }
 
 async function initPlayer() {
@@ -147,39 +154,41 @@ async function initPlayer() {
   const nav = document.querySelector('.cycles-hero__tags');
   const link = document.querySelector('.cycles-hero__content .btn');
   const message = content.querySelector('[role="status"]');
-  const playerId = new URLSearchParams(location.search).get('playerId') ?? '9900000001';
+  const params = new URLSearchParams(location.search);
+  const playerId = params.get('playerId');
+  const locale = params.get('locale') === 'en' ? 'en' : 'es';
+  const currency = params.get('currency') || 'ARS';
   try {
     if (!/^\d+$/.test(playerId)) {
       message.textContent = 'El ID del jugador no es válido.';
       return;
     }
-    const [quests, collections] = await Promise.all([
-      loadPlayerQuests(playerId),
-      loadPlayerCollections(playerId),
-    ]);
+    const data = await loadPlayerQuests(playerId, locale, currency);
     const blocks = document.createDocumentFragment();
-    for (const section of sections) {
-      const items = quests.filter((quest) => quest.section === section.id);
+    const quests = [];
+    for (const [index, section] of data.sections.entries()) {
+      if (!Array.isArray(section?.quests)) continue;
+      const [id, label] = sections[section.key] || ['group-' + index, section.title];
+      const items = section.quests.map(item => normalizeQuest(item, id)).filter(Boolean);
       if (!items.length) continue;
-      const block = createSection(section, items);
-      const anchor = element('a', '', section.label);
+      quests.push(...items);
+      const words = (section.title || label || 'Desafíos').trim().split(/\s+/);
+      const accent = words.length > 1 ? words.pop() : '';
+      const block = createSection({ id, title: words.join(' '), accent, description: section.description }, items);
+      const anchor = element('a', '', label || 'Desafíos');
       anchor.href = '#' + block.id;
       nav.append(anchor);
       blocks.append(block);
-    }
-    if (Object.keys(collections).length) {
-      const album = createAlbum(collections);
-      const anchor = element('a', '', 'Stickers');
-      anchor.href = '#' + album.id;
-      nav.append(anchor);
-      blocks.append(album);
     }
     if (!blocks.childElementCount) {
       message.textContent = 'No hay desafíos disponibles para este jugador.';
       return;
     }
     content.replaceChildren(blocks);
-    renderCollectionProgress(collections);
+    if (data.stale || data.sourceError) {
+      message.textContent = 'Mostramos los últimos datos disponibles. El progreso puede haber cambiado.';
+      content.prepend(message);
+    }
     renderCycleStates(Object.fromEntries(quests.map((quest) => [quest.id, quest])));
     link.href = nav.firstElementChild.href;
     link.hidden = false;
@@ -187,11 +196,14 @@ async function initPlayer() {
     console.error(error);
     nav.replaceChildren();
     message.textContent = 'No pudimos cargar tus desafíos. Volvé a intentarlo más tarde.';
+    const retry = element('button', 'btn', 'Reintentar');
+    retry.onclick = () => location.reload();
+    message.append(' ', retry);
     content.replaceChildren(message);
   } finally {
     content.setAttribute('aria-busy', 'false');
     nav.hidden = !nav.childElementCount;
-    initCycles(true);
+    initCycles(true, renderModal);
   }
 }
 

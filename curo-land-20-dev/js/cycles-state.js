@@ -83,7 +83,9 @@ function renderProgress(head, current, target, unit, badge) {
   const hasEmblem = target === 4 && unit === 'acciones';
   const targetEl = document.createElement('span');
   targetEl.textContent = ` de ${formatNumber(target)}${unit && !hasEmblem ? ` ${unit}` : ''}`;
-  count.append(currentEl, targetEl);
+  if (unit === '%') currentEl.textContent += '%';
+  else count.append(targetEl);
+  count.prepend(currentEl);
   state.append(count);
 
   const percent = Math.max(0, Math.min(100, (current / target) * 100));
@@ -134,6 +136,8 @@ function renderCard(card, data) {
     head.querySelector('.cycle-card__floating-badge')?.remove();
     badge.classList.add('cycle-card__floating-badge');
     head.append(badge);
+  } else if (data.current === null) {
+    head.replaceChildren(badge);
   } else {
     renderProgress(head, current, target, data.unit, badge);
   }

@@ -1,17 +1,8 @@
-const sections = {
-  '#cycles-catalogue': '.cycle-card',
-  '#cycles-deposits': '.cycle-card',
-  '#cycles-other': '.cycle-card',
-  '#cycles-more': '.cycle-card',
-  '#cycles-bonus': '.cycle-card',
-  '#cycles-collections': '.cycles-collections__item',
-};
-
 export function initCyclesCounts() {
-  Object.entries(sections).forEach(([id, selector]) => {
-    const link = document.querySelector(`.cycles-hero__tags a[href="${id}"]`);
-    const section = document.querySelector(id);
-    if (!link || !section) return;
+  document.querySelectorAll('.cycles-hero__tags a[href^="#cycles-"]').forEach((link) => {
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
+    const selector = '.cycle-card, .cycles-collections__item';
     const badge = document.createElement('span');
     badge.className = 'cycles-hero__count';
     link.append(badge);
