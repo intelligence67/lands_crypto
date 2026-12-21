@@ -94,9 +94,8 @@
   &__art {
     position: absolute;
     top: 50%;
-    width: 48%;
-    height: 125%;
-    right: -11%;
+    right: 0;
+    width: 35%;
     object-fit: contain;
     transform: translateY(-50%);
     pointer-events: none;
@@ -296,7 +295,14 @@
 
     img {
       z-index: -2;
+      max-height: 100%;
     }
+  }
+
+  &[data-cycle-id="deposit-4-days"] .cycle-card__art,
+  &[data-cycle-id="power-up"] .cycle-card__art {
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 78%);
+    mask-image: linear-gradient(#000 55%, transparent 78%);
   }
 
   &.cycle-card--available .cycle-card__badge {

@@ -262,7 +262,10 @@ body {
     overflow-x: auto;
     flex-wrap: nowrap;
     justify-content: flex-start;
-    padding: 8px 6px 0 0;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 8px 6px 0;
     scrollbar-width: none;
   }
   .cycles-hero__tags::-webkit-scrollbar {
@@ -479,19 +482,15 @@ body {
   }
 }
 @media screen and (max-width: 767px) {
-  .cycles-slider {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-  .cycles-slider .cycles-grid--scroll {
-    flex: 0 0 100%;
-    min-width: 0;
-  }
   .cycles-slider__arrow {
-    position: static;
-    transform: none;
+    width: 34px;
+    height: 34px;
+  }
+  .cycles-slider__arrow--previous {
+    left: -10px;
+  }
+  .cycles-slider__arrow--next {
+    right: -10px;
   }
 }
 .cycle-card {
@@ -575,9 +574,8 @@ body {
 .cycle-card__art {
   position: absolute;
   top: 50%;
-  width: 48%;
-  height: 125%;
-  right: -11%;
+  right: 0;
+  width: 35%;
   object-fit: contain;
   transform: translateY(-50%);
   pointer-events: none;
@@ -745,6 +743,11 @@ body {
 }
 .cycle-card:not(.cycle-card--bonus) .cycle-card__reward img {
   z-index: -2;
+  max-height: 100%;
+}
+.cycle-card:not(.cycle-card--bonus)[data-cycle-id=deposit-4-days] .cycle-card__art, .cycle-card:not(.cycle-card--bonus)[data-cycle-id=power-up] .cycle-card__art {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 78%);
+  mask-image: linear-gradient(#000 55%, transparent 78%);
 }
 .cycle-card:not(.cycle-card--bonus).cycle-card--available .cycle-card__badge {
   background: #ff5900;
@@ -1101,7 +1104,7 @@ body {
 }
 .cycles-responsible__action a {
   display: inline-block;
-  padding: 14px 18px;
+  padding: 12px 18px;
   border-radius: 10px;
   background: #17172f;
 }
@@ -1164,6 +1167,7 @@ body {
   width: 100%;
 }
 .cycles-modal__header {
+  outline: none;
   padding: 14px 28px;
   background: #ff5900;
 }

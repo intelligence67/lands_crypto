@@ -83,7 +83,10 @@
       overflow-x: auto;
       flex-wrap: nowrap;
       justify-content: flex-start;
-      padding: 8px 6px 0 0;
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      padding: 8px 6px 0;
       scrollbar-width: none;
     }
 

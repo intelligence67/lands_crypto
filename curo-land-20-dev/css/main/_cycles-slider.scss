@@ -105,20 +105,16 @@
 }
 
 @include breakpoint($bp-md) {
-  .cycles-slider {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+  .cycles-slider__arrow {
+    width: 34px;
+    height: 34px;
 
-    .cycles-grid--scroll {
-      flex: 0 0 100%;
-      min-width: 0;
+    &--previous {
+      left: -10px;
     }
 
-    &__arrow {
-      position: static;
-      transform: none;
+    &--next {
+      right: -10px;
     }
   }
 }
