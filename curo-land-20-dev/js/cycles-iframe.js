@@ -1,4 +1,4 @@
-import { initCycles } from './cycles-ui.js';
+import { getSiteLocale, initCycles } from './cycles-ui.js';
 import { renderCycleStates } from './cycles-state.js';
 import { loadPlayerQuests, normalizeQuest } from './cycles-api.js';
 
@@ -156,7 +156,7 @@ async function initPlayer() {
   const message = content.querySelector('[role="status"]');
   const params = new URLSearchParams(location.search);
   const playerId = params.get('playerId');
-  const locale = params.get('locale') === 'en' ? 'en' : 'es';
+  const locale = getSiteLocale();
   const currency = params.get('currency') || 'ARS';
   try {
     if (!/^\d+$/.test(playerId)) {

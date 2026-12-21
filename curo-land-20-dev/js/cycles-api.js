@@ -21,6 +21,16 @@ function imageUrl(ref) {
   return '';
 }
 
+function actionUrl(href) {
+  if (typeof href !== 'string' || !href.trim()) return '';
+  try {
+    const url = new URL(href.trim(), 'https://cuatrobet.com/');
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
 export function normalizeQuest(item, section) {
   const { card, modal = {} } = item.content || {};
   if (!card?.title || !item.apgQuestId) return null;
@@ -28,13 +38,12 @@ export function normalizeQuest(item, section) {
   const reward = modal.reward || {};
   const status = statuses[item.status?.trim().toLowerCase()];
   const percent = item.progressPercent;
-  const href = modal.cta?.action?.href || '';
 
   return {
     id, section, modal,
     image: imageUrl(card.imageRef),
     modalImage: imageUrl(reward.imageRef),
-    href: /^\/[\w/-]+$/.test(href) ? href : '',
+    href: actionUrl(modal.cta?.action?.href),
     title: card.title,
     category: card.eyebrow || [card.metric?.value, card.metric?.unit].filter(Boolean).join(' '),
     reward: reward.title,

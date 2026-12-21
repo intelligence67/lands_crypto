@@ -2,6 +2,20 @@ import { initCyclesCounts } from './cycles-counts.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+export function getSiteLocale() {
+  const params = new URLSearchParams(location.search);
+  const paths = [location.pathname];
+  if (window.parent !== window && document.referrer) {
+    paths.push(new URL(document.referrer).pathname);
+  }
+  const sources = [params.get('locale'), params.get('lang'), ...paths, document.documentElement.lang];
+  for (const source of sources) {
+    const match = source?.match(/(?:^|\/)(en|es)(?:[-_][a-z]{2})?(?:\/|$)/i);
+    if (match) return match[1].toLowerCase();
+  }
+  return 'es';
+}
+
 function initCyclesImages() {
   const selector = '.cycle-card__art, .cycles-collections__item img, .cycles-modal__image';
 
